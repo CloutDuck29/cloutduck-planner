@@ -1,6 +1,6 @@
 services:
   cloutduck-planner:
-    image: ghcr.io/cloutduck29/cloutduck-planner:sha-b694994
+    image: ghcr.io/cloutduck29/cloutduck-planner:sha-f2868e1
     container_name: cloutduck-planner
 
     restart: unless-stopped
