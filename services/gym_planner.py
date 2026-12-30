@@ -20,19 +20,6 @@ FIXED_GYM_DAYS = {
 AUTO_GYM_START = date(2026, 9, 7)
 
 
-def has_chinese(target_day: date) -> bool:
-    """
-    Китайский начинается с 21.09.2026.
-    Регулярно: вторник и четверг.
-    """
-    chinese_start = date(2026, 9, 21)
-
-    return (
-        target_day >= chinese_start
-        and target_day.weekday() in {1, 3}
-    )
-
-
 def has_blocking_omsu(target_day: date) -> bool:
     """
     Live и зачёт пока блокируют вечерний зал.
@@ -74,9 +61,6 @@ async def get_week_candidates(
         if current_day < AUTO_GYM_START:
             continue
 
-        # Китайский полностью запрещает зал.
-        if has_chinese(current_day):
-            continue
 
         # Live ОмГУ / зачёт пока запрещают
         # вечернюю тренировку.

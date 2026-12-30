@@ -337,7 +337,7 @@ async def check_hour_before_reminders(
             )
 
     # ---------------------------------
-    # КИТАЙСКИЙ / ЗАЛ
+    # ЗАЛ
     # ---------------------------------
 
     recurring = await get_recurring_events(
@@ -365,12 +365,10 @@ async def check_hour_before_reminders(
 
         category = event["category"]
 
-        if category == "Китайский":
-            emoji = "🇨🇳"
+        if category == "Зал":
             text = (
-                "🇨🇳 Через час китайский\n\n"
-                f"{event['time']} — "
-                f"{event['title']}"
+                "🏋️ Через час зал\n\n"
+                f"{event['time']} — Тренировка"
             )
 
         else:

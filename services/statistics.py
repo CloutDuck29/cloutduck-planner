@@ -15,7 +15,6 @@ from services.omgtu import (
 
 
 STUDY_START = date(2026, 9, 1)
-CHINESE_START = date(2026, 9, 21)
 
 
 def event_has_passed(
@@ -114,32 +113,6 @@ def get_omsu_statistics(
     return counter
 
 
-def get_chinese_count(
-    current_dt: datetime,
-) -> int:
-    if current_dt.date() < CHINESE_START:
-        return 0
-
-    count = 0
-    current_day = CHINESE_START
-
-    while current_day <= current_dt.date():
-        if current_day.weekday() in {
-            1,
-            3,
-        }:
-            if event_has_passed(
-                current_day,
-                "20:00",
-                current_dt,
-            ):
-                count += 1
-
-        current_day += timedelta(days=1)
-
-    return count
-
-
 async def get_gym_count(
     current_dt: datetime,
 ) -> int:
@@ -182,9 +155,6 @@ async def build_statistics_text(
         current_dt
     )
 
-    chinese_count = get_chinese_count(
-        current_dt
-    )
 
     gym_count = await get_gym_count(
         current_dt
@@ -226,7 +196,6 @@ async def build_statistics_text(
     lines.extend(
         [
             "",
-            f"🇨🇳 Китайский — {chinese_count}",
             f"🏋️ Зал — {gym_count}",
             "",
             (

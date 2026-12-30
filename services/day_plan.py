@@ -72,6 +72,7 @@ def get_lesson_number(begin_time: str) -> str:
 
     return lesson_numbers.get(begin_time, "▫️")
 
+
 async def get_day_plan(
     target_day: date,
 ) -> str:
@@ -180,35 +181,27 @@ async def get_day_plan(
             )
 
     # =================================
-    # КИТАЙСКИЙ + ЗАЛ
+    # ЗАЛ
     # =================================
 
-    recurring_events = (
-    await get_recurring_events(
+    recurring_events = await get_recurring_events(
         target_day
     )
-)
 
-    chinese_events = [
+    gym_events = [
         event
         for event in recurring_events
-        if event["category"]
-        == "Китайский"
+        if event["category"] == "Зал"
     ]
 
-
-    if chinese_events:
+    if gym_events:
         lines.append("")
-        lines.append(
-            "🇨🇳 КИТАЙСКИЙ"
-        )
+        lines.append("🏋️ ЗАЛ")
 
-        for event in chinese_events:
+        for event in gym_events:
             lines.append(
-                f"{event['time']} — "
-                f"{event['title']}"
+                f"{event['time']} — Тренировка"
             )
-
 
     # =================================
     # ЗАДАЧИ
@@ -255,7 +248,7 @@ async def get_day_plan(
     if (
         not omgtu_events
         and not omsu_events
-        and not recurring_events
+        and not gym_events
         and not tasks
     ):
         lines.append("")

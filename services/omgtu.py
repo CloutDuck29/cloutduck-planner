@@ -94,29 +94,14 @@ def is_our_subgroup(lesson: dict) -> bool:
 def is_my_visible_subject(
     lesson: dict,
 ) -> bool:
-    """
-    До 01.01.2027 скрываем ненужные
-    дисциплины из моего расписания.
-    """
-
-    lesson_day = parse_lesson_date(
-        lesson["date"]
-    )
-
-    if lesson_day >= date(2027, 1, 1):
-        return True
-
     discipline = str(
         lesson.get("discipline") or ""
     ).strip().lower()
 
     hidden_subjects = (
-        "математика",
-        "основы российской государственности",
-        "иностранный язык",
+        "алгоритмизация и программирование",
         "физическая культура",
-        "цифровая грамотность",
-        "информатика",
+        "иностранный язык",
     )
 
     return not any(
